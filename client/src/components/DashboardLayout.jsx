@@ -25,15 +25,15 @@ const DashboardLayout = ({ children }) => {
     },
     ...(user?.role === "admin"
       ? [
-        { label: "User Management", path: "/users", icon: "♙" },
-        { label: "Branch Management", path: "/branches", icon: "⌂" },
-        { label: "Excel Import", path: "/import", icon: "⇧" },
-        {
-          label: "Type of Concern",
-          path: "/type-of-concerns",
-          icon: "☷",
-        },
-      ]
+          { label: "User Management", path: "/users", icon: "♙" },
+          { label: "Branch Management", path: "/branches", icon: "⌂" },
+          { label: "Excel Import", path: "/import", icon: "⇧" },
+          {
+            label: "Type of Concern",
+            path: "/type-of-concerns",
+            icon: "☷",
+          },
+        ]
       : []),
     {
       label: "User History",
@@ -46,7 +46,11 @@ const DashboardLayout = ({ children }) => {
       path: "/psf-overall-concern-status",
       icon: "☷",
     },
-
+    {
+      label: "Service Adviser Report",
+      path: "/service-advisor-concern-report",
+      icon: "▤",
+    },
   ];
 
   const sidebarExpanded = sidebarPinned || sidebarHovered;
@@ -61,8 +65,9 @@ const DashboardLayout = ({ children }) => {
 
   return (
     <div
-      className={`psfl-layout ${sidebarExpanded ? "psfl-layout-expanded" : "psfl-layout-collapsed"
-        } ${mobileMenuOpen ? "psfl-mobile-menu-visible" : ""}`}
+      className={`psfl-layout ${
+        sidebarExpanded ? "psfl-layout-expanded" : "psfl-layout-collapsed"
+      } ${mobileMenuOpen ? "psfl-mobile-menu-visible" : ""}`}
     >
       {mobileMenuOpen && (
         <button
@@ -74,8 +79,9 @@ const DashboardLayout = ({ children }) => {
       )}
 
       <aside
-        className={`psfl-sidebar ${mobileMenuOpen ? "psfl-sidebar-open" : ""
-          } ${sidebarExpanded ? "psfl-sidebar-expanded" : "psfl-sidebar-collapsed"}`}
+        className={`psfl-sidebar ${
+          mobileMenuOpen ? "psfl-sidebar-open" : ""
+        } ${sidebarExpanded ? "psfl-sidebar-expanded" : "psfl-sidebar-collapsed"}`}
         onMouseEnter={() => setSidebarHovered(true)}
         onMouseLeave={() => setSidebarHovered(false)}
       >
@@ -102,8 +108,9 @@ const DashboardLayout = ({ children }) => {
 
           <button
             type="button"
-            className={`psfl-pin-button ${sidebarPinned ? "psfl-pin-active" : ""
-              }`}
+            className={`psfl-pin-button ${
+              sidebarPinned ? "psfl-pin-active" : ""
+            }`}
             onClick={() => setSidebarPinned((pinned) => !pinned)}
             aria-label={sidebarPinned ? "Unpin sidebar" : "Pin sidebar open"}
             title={sidebarPinned ? "Unpin sidebar" : "Pin sidebar open"}
@@ -207,9 +214,7 @@ const DashboardLayout = ({ children }) => {
         <main className="psfl-page-content">{children ?? <Outlet />}</main>
       </div>
       {whatsAppModalOpen && (
-        <WhatsAppModal
-          onClose={() => setWhatsAppModalOpen(false)}
-        />
+        <WhatsAppModal onClose={() => setWhatsAppModalOpen(false)} />
       )}
     </div>
   );

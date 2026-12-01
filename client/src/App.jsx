@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import Login from "./pages/Login";
@@ -13,6 +12,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardLayout from "./components/DashboardLayout";
 import PSFOverallStatus from "./pages/PSFOverallStatus";
 import PSFOverallConcernStatus from "./pages/PSFOverallConcernStatus";
+import ServiceAdvisorConcernReport from "./pages/ServiceAdvisorConcernReport";
 
 const App = () => {
   return (
@@ -68,27 +68,30 @@ const App = () => {
           />
 
           <Route
-            path="/user-history"
+            path="/service-advisor-concern-report"
             element={
-              <ProtectedRoute
-                allowedRoles={["admin", "manager", "employee"]}
-              >
-                <UserHistory />
+              <ProtectedRoute allowedRoles={["admin", "manager", "employee"]}>
+                <ServiceAdvisorConcernReport />
               </ProtectedRoute>
             }
           />
 
           <Route
-            path="/psf-overall-status"
-            element={<PSFOverallStatus />}
+            path="/user-history"
+            element={
+              <ProtectedRoute allowedRoles={["admin", "manager", "employee"]}>
+                <UserHistory />
+              </ProtectedRoute>
+            }
           />
 
-           <Route
-          path="/psf-overall-concern-status"
-          element={<PSFOverallConcernStatus />}
-        />
+          <Route path="/psf-overall-status" element={<PSFOverallStatus />} />
+
+          <Route
+            path="/psf-overall-concern-status"
+            element={<PSFOverallConcernStatus />}
+          />
         </Route>
-       
 
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
