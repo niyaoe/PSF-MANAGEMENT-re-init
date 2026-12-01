@@ -9,6 +9,10 @@ const {
     getPSFOverallConcernStatus
 } = require("../controllers/psfController");
 
+const {
+  getServiceAdvisorConcernReport,
+} = require("../controllers/getServiceAdvisorConcernReport");
+
 
 const protect = require("../middleware/authMiddleware");
 const authorizeRoles = require("../middleware/roleMiddleware");
@@ -27,6 +31,13 @@ router.get(
     protect,
     authorizeRoles("admin", "manager", "employee"),
     getPSFDashboard
+);
+
+router.get(
+  "/service-advisor-concern-report",
+  protect,
+  authorizeRoles("admin", "manager", "employee"),
+  getServiceAdvisorConcernReport
 );
 
 router.put(

@@ -205,5 +205,9 @@ psfRecordSchema.index({
 });
 
 psfRecordSchema.index({ branchId: 1, roNumber: 1 }, { unique: true });
+psfRecordSchema.index({
+  branchId: 1,
+  callDate: 1,
+});
 
 module.exports = mongoose.model("PSFRecord", psfRecordSchema);
